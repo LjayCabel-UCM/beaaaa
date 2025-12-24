@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Babyy Jammmm</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #000;
+            color: rgb(14, 3, 3);
+            text-align: center;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background-image: url(images.jpg); /* Default background image, replace with your preferred image */
+            background-size: cover; /* Makes sure the image covers the whole screen */
+            background-position: center; /* Centers the image */
+            background-attachment: fixed; /* Makes the background image fixed during scroll */
+        }
+
+        h1 {
+            margin-top: 20px;
+            font-size: 2.5em;
+        }
+
+        .gallery-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+            width: 100%;
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .gallery-item {
+            display: none;
+            margin: 10px;
+            border: 5px solid white;
+            padding: 5px;
+            border-radius: 10px;
+            text-align: center;
+            width: 100%;
+            max-width: 500px;
+        }
+
+        img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+
+        .caption {
+            margin-top: 10px;
+            font-size: 1.2em;
+            font-style: italic;
+        }
+
+        /* Floating Heart Styles */
+        .heart {
+            position: absolute;
+            color: red;
+            font-size: 30px;
+            animation: floatUp 3s ease-in infinite;
+            z-index: 1000;
+        }
+
+        /* Heart Animation */
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) scale(1.5);
+                opacity: 0;
+            }
+        }
+
+        /* Responsive Media Queries */
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 2em;
+            }
+
+            .gallery-item {
+                width: 90%;
+            }
+
+            .caption {
+                font-size: 1em;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Happy Christmas, My Babyyy! 🎄</h1>
+    <div class="gallery-container">
+        <div class="gallery-item">
+            <img src="bb1.jpg" alt="Image 1">
+            <div class="caption">yk baby??</div>
+        </div>
+        <div class="gallery-item">
+            <img src="bb2.jpg" alt="Image 2">
+            <div class="caption">My life is brighter because of you 💖</div>
+        </div>
+        <div class="gallery-item">
+            <img src="bb33.jpg" alt="Image 3">
+            <div class="caption">Your smile is my favorite thing in the world</div>
+        </div>
+        <div class="gallery-item">
+            <img src="bb44.jpg" alt="Image 4">
+            <div class="caption">It makes everything feel better! 🌟</div>
+        </div>
+        <div class="gallery-item">
+            <img src="bb55.jpg" alt="Image 5">
+            <div class="caption">Every moment with you is a gift 🥰</div>
+        </div>
+        <div class="gallery-item">
+            <img src="bb6.jpg" alt="Image 6">
+            <div class="caption">And I feel so lucky to share this life with you. Merry Xmas Baby, I love you so much 🎄💖</div>
+        </div>
+    </div>
+
+    <div id="floating-hearts"></div>
+
+    <!-- Background Music (muted initially to comply with autoplay restrictions) -->
+    <audio id="bg-music" autoplay loop muted>
+        <source src="Arthur Nery - Di Nakakasawa (Official Lyric Video).mp3" type="audio/mp3">
+        Your browser does not support the audio element or there was an issue with loading the file.
+    </audio>
+
+    <script>
+        let currentIndex = 0;
+        const images = document.querySelectorAll('.gallery-item');
+        const floatingHeartsContainer = document.getElementById('floating-hearts');
+        let heartsInterval; // Interval for floating hearts
+        let isLastSlide = false; // Track if it's the 6th slide
+
+        function showNextImage() {
+            // Hide all images
+            images.forEach((image) => {
+                image.style.display = 'none';
+            });
+
+            currentIndex++;
+            if (currentIndex >= images.length) {
+                currentIndex = 0;
+            }
+
+            images[currentIndex].style.display = 'block';
+
+            // Start floating hearts for every slide except the last one
+            if (currentIndex < 5) {
+                startFloatingHearts();
+                isLastSlide = false;
+            } else {
+                stopFloatingHearts(); // Stop floating hearts after the 6th slide
+                isLastSlide = true;
+
+                // Pause for 5 seconds and then redirect to ljay.html
+                setTimeout(() => {
+                    window.location.href = "ljay.html"; // Redirect to ljay.html
+                }, 5000); // Wait 5 seconds before redirecting
+            }
+        }
+
+        showNextImage();
+        setInterval(showNextImage, 3000);
+
+        function startFloatingHearts() {
+            // Clear previous hearts
+            clearInterval(heartsInterval);
+
+            // Create new hearts every 0.5 seconds
+            heartsInterval = setInterval(function() {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.textContent = '❤️';
+                heart.style.left = `${Math.random() * window.innerWidth}px`;
+                floatingHeartsContainer.appendChild(heart);
+
+                // Remove the heart after 3 seconds
+                setTimeout(() => {
+                    heart.remove();
+                }, 3000);
+            }, 500);
+        }
+
+        function stopFloatingHearts() {
+            // Stop the floating hearts interval
+            clearInterval(heartsInterval);
+        }
+
+        // Add click listener to unmute audio automatically after user interacts
+        document.body.addEventListener('click', function() {
+            const audio = document.getElementById('bg-music');
+            audio.muted = false;  // Unmute the audio
+        });
+    </script>
+
+</body>
+</html>

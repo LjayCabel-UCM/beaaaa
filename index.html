@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💖</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-image: url(images.jpg); /* Your Christmas background image */
+            background-size: cover;
+            background-position: center;
+            margin: 0;
+            color: white;
+            text-align: center;
+            padding: 0 15px;
+            animation: backgroundAnimation 10s infinite alternate; /* Background animation */
+        }
+
+        @keyframes backgroundAnimation {
+            0% {
+                background-color: rgba(0, 0, 0, 0.6);
+            }
+            100% {
+                background-color: rgba(0, 0, 0, 0.8);
+            }
+        }
+
+        .message-box {
+            background-color: rgba(0, 0, 0, 0.7);
+            padding: 30px;
+            border-radius: 15px;
+            width: 100%;
+            max-width: 500px;
+            box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            animation: fadeIn 1s ease-out;
+        }
+
+        @keyframes fadeIn {
+            0% {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .profile-image {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%; /* Circular image */
+            margin-bottom: 20px;
+            border: 4px solid white; /* Border around the image */
+            object-fit: cover;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 18px;
+            margin: 15px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            width: 100%;
+            max-width: 200px;
+        }
+
+        #yesBtn {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        #noBtn {
+            background-color: #f44336;
+            color: white;
+        }
+
+        #yesBtn.larger {
+            font-size: 24px;
+            padding: 20px 40px;
+            transform: scale(1.2);
+        }
+
+        #yesBtn.clicked {
+            animation: bounce 0.5s ease-out;
+        }
+
+        @keyframes bounce {
+            0% {
+                transform: scale(1.1);
+            }
+            50% {
+                transform: scale(1.2);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        /* Media Queries for Mobile */
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 2em;
+            }
+
+            button {
+                font-size: 16px;
+                padding: 12px 24px;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="message-box">
+        <!-- Profile Image (Above the message box) -->
+        <img src="cat1.jpg" alt="Your Photo" class="profile-image"> <!-- Replace with your actual image file -->
+        
+        <h1>Do you love your babyy jay?? 💖</h1>
+        <button id="yesBtn" onclick="goNext()">Yes</button>
+        <button id="noBtn" onclick="growYes()">No</button>
+    </div>
+
+    <audio id="clickSound" src="click-sound.mp3" preload="auto"></audio> <!-- Add a sound effect file -->
+    <audio id="successSound" src="success-sound.mp3" preload="auto"></audio> <!-- Add a success sound file -->
+    
+    <audio autoplay loop id="bg-music">
+        <source src="Arthur Nery - Di Nakakasawa (Official Lyric Video).mp3" type="audio/mp3">
+        Your browser does not support the audio element.
+    </audio>
+
+    <script>
+        let sizeMultiplier = 1;
+        let clickCount = 0;
+
+        const clickSound = document.getElementById('clickSound');
+        const successSound = document.getElementById('successSound');
+
+        function growYes() {
+            clickCount++;
+            clickSound.play();  // Play sound when 'No' is clicked
+
+            // Increase the size of the "Yes" button if "No" is clicked multiple times
+            sizeMultiplier += 0.2;
+            document.getElementById("yesBtn").classList.add("larger");
+
+            // Add animation effect when clicking "No" button multiple times
+            if (clickCount > 3) {
+                document.getElementById("yesBtn").classList.add("clicked");
+            }
+        }
+
+        function goNext() {
+            successSound.play();  // Play a success sound when "Yes" is clicked
+            // Add a short delay before navigating to the next page
+            setTimeout(function() {
+                window.location.href = "gallery.html"; 
+            }, 2000); // Delay of 2 seconds before going to the next page
+        }
+    </script>
+
+</body>
+</html>
